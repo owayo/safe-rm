@@ -149,3 +149,7 @@ YY.M.NNN 形式（例: 26.2.100）。リリースは GitHub Actions の workflow
 | `assert_cmd` | CLIテストヘルパー |
 | `predicates` | テストアサーション |
 | `tempfile` | テスト用一時ディレクトリ |
+
+## 開発文書
+
+ビルドとテストの手順を変えたら[開発ガイド](docs/development.ja.md)も更新する。重要な設計判断は理由と見送った案を添えて `docs/adr/` に連番で記録し、`docs/adr/README.md` に番号、題名、状態、本文へのリンクを追加する。

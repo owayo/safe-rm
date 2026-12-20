@@ -56,6 +56,12 @@ It is meant to stand in for `rm` in AI agents such as Claude Code: a `PreToolUse
 
 How the checks fit together (check order, safety layers, and what each mode can delete): [docs/architecture.md](docs/architecture.md)
 
+## Requirements
+
+Release binaries are available for macOS (Apple Silicon) and Linux (x86_64).
+
+See the [development guide](docs/development.md) for build and test instructions.
+
 ## Installation
 
 <!-- standard:install:start -->
@@ -261,36 +267,6 @@ Add these rules to the project’s `AGENTS.md` and ask Claude Code to read it be
 - Delete an old file: `safe-rm old_module.rs`
 - Preview what would be deleted: `safe-rm -n file.txt`
 ```
-
-## Development
-
-<!-- standard:dev:start -->
-Requires [mise](https://mise.jdx.dev/). Tool versions are pinned in `mise.toml`.
-
-```bash
-make setup   # Install the toolchain (mise) and dependencies
-make ci      # Run the same checks as CI (no changes)
-```
-
-| Command | Description |
-|---|---|
-| `make setup` | Install the toolchain (mise) and dependencies |
-| `make build` | Build a debug binary |
-| `make release` | Build a release binary |
-| `make test` | Run the tests |
-| `make lint` | Run clippy with warnings as errors |
-| `make fmt` | Format the code (rewrites files) |
-| `make fmt-check` | Check the formatting (no changes) |
-| `make check` | Run fmt-check and lint (no changes) |
-| `make ci` | Run the same checks as CI (no changes) |
-| `make install` | Install the release binary to INSTALL_PATH (default /usr/local/bin) |
-| `make uninstall` | Remove the binary from INSTALL_PATH |
-| `make clean` | Remove build artifacts |
-
-Run `make` to list every target. Releases are published from GitHub Actions (**Actions → Release → Run workflow**).
-<!-- standard:dev:end -->
-
-What CI checks, how a release is made, and what the tests cover: [docs/development.md](docs/development.md)
 
 ## Security
 

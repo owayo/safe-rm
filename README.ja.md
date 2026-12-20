@@ -56,6 +56,12 @@ Claude Code などの AI エージェントで `rm` の代わりに使う想定�
 
 検査の順序、安全レイヤー、モードごとに削除できる範囲: [docs/architecture.ja.md](docs/architecture.ja.md)
 
+## 動作環境
+
+配布対象は macOS (Apple Silicon)、Linux (x86_64) です。
+
+ビルドとテストの手順は[開発ガイド](docs/development.ja.md)にあります。
+
 ## インストール
 
 <!-- standard:install:start -->
@@ -69,13 +75,13 @@ cargo install --git https://github.com/owayo/safe-rm --locked
 
 ### GitHub Releases から
 
-[Releases](https://github.com/owayo/safe-rm/releases/latest) から自分の環境のアーカイブを取得して展開し、`safe-rm` を `PATH` の通った場所に置きます。各リリースには、取得したファイルを確かめるための `SHA256SUMS-<版>.txt` も添付しています。
+[Releases](https://github.com/owayo/safe-rm/releases/latest) から自分の環境のアーカイブを取得して展開し、`safe-rm` を `PATH` の通った場所に置きます。各リリースには、取得したファイルを確かめるための `SHA256SUMS-<バージョン>.txt` も添付しています。
 
 | プラットフォーム | ファイル |
 |---|---|
-| Linux (x86_64, GNU) | `safe-rm-<版>-x86_64-unknown-linux-gnu.tar.gz` |
-| Linux (x86_64, musl) | `safe-rm-<版>-x86_64-unknown-linux-musl.tar.gz` |
-| macOS (Apple Silicon) | `safe-rm-<版>-aarch64-apple-darwin.tar.gz` |
+| Linux (x86_64, GNU) | `safe-rm-<バージョン>-x86_64-unknown-linux-gnu.tar.gz` |
+| Linux (x86_64, musl) | `safe-rm-<バージョン>-x86_64-unknown-linux-musl.tar.gz` |
+| macOS (Apple Silicon) | `safe-rm-<バージョン>-aarch64-apple-darwin.tar.gz` |
 
 macOS でブラウザから取得した場合は、実行の前に隔離属性を外します: `xattr -d com.apple.quarantine safe-rm`。
 
@@ -261,36 +267,6 @@ Claude Code の設定ファイル（例: `~/.claude/settings.json` または `.c
 - 古いファイルを削除: `safe-rm old_module.rs`
 - 削除対象をプレビュー: `safe-rm -n file.txt`
 ```
-
-## 開発
-
-<!-- standard:dev:start -->
-[mise](https://mise.jdx.dev/) が必要です。ツールの版は `mise.toml` で固定しています。
-
-```bash
-make setup   # ツールチェーン (mise) と依存を取得する
-make ci      # CI と同じ検査 (書き換えない)
-```
-
-| コマンド | 説明 |
-|---|---|
-| `make setup` | ツールチェーン (mise) と依存を取得する |
-| `make build` | デバッグ版をビルドする |
-| `make release` | リリース版をビルドする |
-| `make test` | テストを実行する |
-| `make lint` | clippy を警告ゼロで通す |
-| `make fmt` | コードを整形する (書き換える) |
-| `make fmt-check` | 整形済みかを確かめる (書き換えない) |
-| `make check` | 整形と静的検査 (書き換えない) |
-| `make ci` | CI と同じ検査 (書き換えない) |
-| `make install` | リリース版を INSTALL_PATH (既定 /usr/local/bin) に入れる |
-| `make uninstall` | INSTALL_PATH から取り除く |
-| `make clean` | ビルド成果物を消す |
-
-`make` でターゲットの一覧を表示します。リリースは GitHub Actions で行います (**Actions → Release → Run workflow**)。
-<!-- standard:dev:end -->
-
-CI が確かめる内容、リリースの流れ、テストの範囲: [docs/development.ja.md](docs/development.ja.md)
 
 ## セキュリティ
 
