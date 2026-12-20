@@ -16,7 +16,7 @@ cargo のコマンドはすべて `--locked` を付けて実行するので、�
 
 ## リリースの流れ
 
-リリースのワークフロー (**Actions → Release → Run workflow**) は、次の版 (`yy.m.counter`) を決め、版を上げるコミットとタグを `main` に push します。続いてそのタグから全ターゲットをビルドし、`safe-rm-<target>.tar.gz` と `SHA256SUMS` を公開します。dry run では版を決めて `Cargo.toml` と `Cargo.lock` の差分を表示するだけです。
+リリースのワークフロー (**Actions → Release → Run workflow**) は、次の版 (`yy.m.counter`) を決め、版を上げるコミットとタグを `main` に push します。続いてそのタグから全ターゲットをビルドし、`safe-rm-<版>-<target>.tar.gz` と `SHA256SUMS-<版>.txt` を公開します。dry run では版を決めて `Cargo.toml` と `Cargo.lock` の差分を表示するだけです。
 
 ## テストカバレッジ
 

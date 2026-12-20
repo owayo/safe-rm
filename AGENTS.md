@@ -35,7 +35,7 @@ cargo test --test project_configuration_test
 
 - Rust の版は `mise.toml` が正。`Cargo.toml` の `rust-version` はその `major.minor` にそろえ、版を上げるときは両方を直す (CI が検証している版だけを最低要件として宣言する)
 - CI (`.github/workflows/ci.yml`) の quality ジョブは Linux と macOS で `make setup` と `make ci` だけを実行する。検査の中身は Makefile の `ci` が決めるので、CI 側に検査コマンドを重ねて書かない。build ジョブは release.yml の build と同じ target の組でリリースビルドする
-- CI とリリースビルドはコミット済みの `Cargo.lock` を `--locked` で強制する。Makefile は `CARGO_FLAGS ?= --locked` で cargo に渡し、ローカルの `make release` と、それを経由する `make install` も同じ。Release (`.github/workflows/release.yml`) は prepare-release で版を JST の `yy.m.counter` に上げ (Cargo.lock は `cargo update --workspace` で自パッケージの版だけを合わせる)、コミットとタグを `git push --atomic` で送ってから、そのタグを全 target でビルドし、`safe-rm-<target>.tar.gz` と `SHA256SUMS` を Release に添付する
+- CI とリリースビルドはコミット済みの `Cargo.lock` を `--locked` で強制する。Makefile は `CARGO_FLAGS ?= --locked` で cargo に渡し、ローカルの `make release` と、それを経由する `make install` も同じ。Release (`.github/workflows/release.yml`) は prepare-release で版を JST の `yy.m.counter` に上げ (Cargo.lock は `cargo update --workspace` で自パッケージの版だけを合わせる)、コミットとタグを `git push --atomic` で送ってから、そのタグを全 target でビルドし、`safe-rm-<版>-<target>.tar.gz` と `SHA256SUMS-<版>.txt` を Release に添付する
 
 ## Architecture
 

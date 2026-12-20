@@ -69,13 +69,13 @@ cargo install --git https://github.com/owayo/safe-rm --locked
 
 ### From GitHub Releases
 
-Download the archive for your platform from [Releases](https://github.com/owayo/safe-rm/releases/latest), extract it, and put `safe-rm` on your `PATH`. Each release also includes `SHA256SUMS` for checking the downloads.
+Download the archive for your platform from [Releases](https://github.com/owayo/safe-rm/releases/latest), extract it, and put `safe-rm` on your `PATH`. Each release also includes `SHA256SUMS-<version>.txt` for checking the downloads.
 
 | Platform | Archive |
 |---|---|
-| Linux (x86_64) | `safe-rm-x86_64-unknown-linux-gnu.tar.gz` |
-| macOS (Intel) | `safe-rm-x86_64-apple-darwin.tar.gz` |
-| macOS (Apple Silicon) | `safe-rm-aarch64-apple-darwin.tar.gz` |
+| Linux (x86_64, GNU) | `safe-rm-<version>-x86_64-unknown-linux-gnu.tar.gz` |
+| Linux (x86_64, musl) | `safe-rm-<version>-x86_64-unknown-linux-musl.tar.gz` |
+| macOS (Apple Silicon) | `safe-rm-<version>-aarch64-apple-darwin.tar.gz` |
 
 On macOS, if you downloaded the archive with a browser, remove the quarantine attribute before running it: `xattr -d com.apple.quarantine safe-rm`.
 
@@ -92,7 +92,7 @@ make install
 `make install` installs to `/usr/local/bin`. Set `INSTALL_PATH` to change it (for example `make install INSTALL_PATH="$HOME/.local/bin"`).
 <!-- standard:install:end -->
 
-Then add the hook and the `CLAUDE.md` rules from [Claude Code Integration](#claude-code-integration). `safe-rm init` creates the optional configuration file (see [Configuration](#configuration)).
+Then add the hook and the `AGENTS.md` rules from [Claude Code Integration](#claude-code-integration). `safe-rm init` creates the optional configuration file (see [Configuration](#configuration)).
 
 ## Usage
 
@@ -243,9 +243,9 @@ This hook:
 
 This hook intentionally fails closed and can also reject a quoted or printed `rm` token. It is not a complete shell parser: dynamically constructed command names can evade textual inspection. Treat it as defense in depth, keep Bash permissions restricted, and require the agent to use `safe-rm` for deletion.
 
-### CLAUDE.md Instructions
+### AGENTS.md Instructions
 
-Add to your `CLAUDE.md`:
+Add these rules to the project’s `AGENTS.md` and ask Claude Code to read it before starting work.
 
 ```markdown
 ## File Deletion Rules

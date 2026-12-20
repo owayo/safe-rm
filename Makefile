@@ -39,21 +39,21 @@ endif
 
 ## 準備
 
-setup: ## ツールチェーン (mise) と依存を取得
+setup: ## Install the toolchain (mise) and dependencies
 	@if [ -n "$(MISE)" ]; then "$(MISE)" install; fi
 	$(RUN) cargo fetch $(CARGO_FLAGS)
 
 ## ビルド
 
-build: ## デバッグ用バイナリをビルド
+build: ## Build a debug binary
 	$(RUN) cargo build $(CARGO_FLAGS)
 
-release: ## リリース用バイナリをビルド
+release: ## Build a release binary
 	$(RUN) cargo build --release $(CARGO_FLAGS)
 
 ## 検査
 
-test: ## 全テストを実行
+test: ## Run the tests
 	$(RUN) cargo test $(CARGO_FLAGS)
 
 test-unit: ## ライブラリのユニットテストだけを実行 (cargo test --lib)
@@ -62,18 +62,18 @@ test-unit: ## ライブラリのユニットテストだけを実行 (cargo test
 test-integration: ## 統合テストだけを実行 (tests/integration_test.rs と tests/git_lock_test.rs)
 	$(RUN) cargo test $(CARGO_FLAGS) --test integration_test --test git_lock_test
 
-lint: ## 警告をエラーとして clippy を実行
+lint: ## Run clippy with warnings as errors
 	$(RUN) cargo clippy $(CARGO_FLAGS) --all-targets -- -D warnings
 
-fmt: ## コードを整形 (ファイルを書き換える)
+fmt: ## Format the code (rewrites files)
 	$(RUN) cargo fmt --all
 
-fmt-check: ## 整形済みか検査 (書き換えない)
+fmt-check: ## Check the formatting (no changes)
 	$(RUN) cargo fmt --all -- --check
 
-check: fmt-check lint ## fmt-check と lint を実行 (書き換えない)
+check: fmt-check lint ## Run fmt-check and lint (no changes)
 
-ci: check test ## CI と同じ検査を実行 (書き換えない)
+ci: check test ## Run the same checks as CI (no changes)
 
 ## インストール
 
@@ -81,12 +81,12 @@ ci: check test ## CI と同じ検査を実行 (書き換えない)
 # macOS はコード署名の検証結果を inode 単位でキャッシュするため、実行中または直前に
 # 実行したバイナリを cp で上書きすると、起動直後に SIGKILL（exit 137）される。
 # rename により inode ごと入れ替える。
-install: release ## リリース用バイナリを INSTALL_PATH に配置 (既定 /usr/local/bin)
+install: release ## Install the release binary to INSTALL_PATH (default /usr/local/bin)
 	@mkdir -p "$(INSTALL_PATH)"
 	cp "target/release/$(BINARY_NAME)" "$(INSTALL_PATH)/$(BINARY_NAME).new"
 	mv -f "$(INSTALL_PATH)/$(BINARY_NAME).new" "$(INSTALL_PATH)/$(BINARY_NAME)"
 
-# 手順の表示のみ行う。フック本体と CLAUDE.md のルールは README.md の
+# 手順の表示のみ行う。フック本体と AGENTS.md のルールは README.md の
 # Claude Code Integration に集約し、更新対象を一箇所にする。
 install-hooks: ## Claude Code 連携の設定手順を表示
 	@echo "Claude Code integration"
@@ -94,20 +94,20 @@ install-hooks: ## Claude Code 連携の設定手順を表示
 	@echo "1. Add the PreToolUse hook from README.md (Claude Code Integration > Hook Configuration)"
 	@echo "   to the Claude Code settings.json (user or project)"
 	@echo ""
-	@echo "2. Add the file deletion rules from README.md (Claude Code Integration > CLAUDE.md Instructions)"
-	@echo "   to CLAUDE.md"
+	@echo "2. Add the file deletion rules from README.md (Claude Code Integration > AGENTS.md Instructions)"
+	@echo "   to AGENTS.md"
 	@echo ""
 	@echo '3. Allow the command: claude /permissions add Bash "safe-rm*"'
 
-uninstall: ## INSTALL_PATH からバイナリを削除
+uninstall: ## Remove the binary from INSTALL_PATH
 	rm -f "$(INSTALL_PATH)/$(BINARY_NAME)"
 
-clean: ## ビルド成果物を削除
+clean: ## Remove build artifacts
 	$(RUN) cargo clean
 
 ## ヘルプ
 
-help: ## このヘルプを表示
+help: ## Show this help
 	@echo "Development tasks for $(BINARY_NAME)"
 	@echo ""
 	@echo "Usage: make <target>"

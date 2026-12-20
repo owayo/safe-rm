@@ -69,13 +69,13 @@ cargo install --git https://github.com/owayo/safe-rm --locked
 
 ### GitHub Releases から
 
-[Releases](https://github.com/owayo/safe-rm/releases/latest) から自分の環境のアーカイブを取得して展開し、`safe-rm` を `PATH` の通った場所に置きます。各リリースには、取得したファイルを確かめるための `SHA256SUMS` も添付しています。
+[Releases](https://github.com/owayo/safe-rm/releases/latest) から自分の環境のアーカイブを取得して展開し、`safe-rm` を `PATH` の通った場所に置きます。各リリースには、取得したファイルを確かめるための `SHA256SUMS-<版>.txt` も添付しています。
 
 | プラットフォーム | ファイル |
 |---|---|
-| Linux (x86_64) | `safe-rm-x86_64-unknown-linux-gnu.tar.gz` |
-| macOS (Intel) | `safe-rm-x86_64-apple-darwin.tar.gz` |
-| macOS (Apple Silicon) | `safe-rm-aarch64-apple-darwin.tar.gz` |
+| Linux (x86_64, GNU) | `safe-rm-<版>-x86_64-unknown-linux-gnu.tar.gz` |
+| Linux (x86_64, musl) | `safe-rm-<版>-x86_64-unknown-linux-musl.tar.gz` |
+| macOS (Apple Silicon) | `safe-rm-<版>-aarch64-apple-darwin.tar.gz` |
 
 macOS でブラウザから取得した場合は、実行の前に隔離属性を外します: `xattr -d com.apple.quarantine safe-rm`。
 
@@ -92,7 +92,7 @@ make install
 `make install` は `/usr/local/bin` に入れます。場所を変えるときは `INSTALL_PATH` を指定します (例: `make install INSTALL_PATH="$HOME/.local/bin"`)。
 <!-- standard:install:end -->
 
-インストールしたら、[Claude Code 連携](#claude-code-連携) のフックと `CLAUDE.md` のルールを追加してください。設定ファイル (任意) は `safe-rm init` で作れます ([設定](#設定) を参照)。
+インストールしたら、[Claude Code 連携](#claude-code-連携) のフックと `AGENTS.md` のルールを追加してください。設定ファイル (任意) は `safe-rm init` で作れます ([設定](#設定) を参照)。
 
 ## 使い方
 
@@ -243,9 +243,9 @@ Claude Code の設定ファイル（例: `~/.claude/settings.json` または `.c
 
 このフックは fail-closed を優先するため、引用または表示するだけの `rm` 文字列も拒否する場合があります。また完全なシェルパーサーではなく、動的に組み立てたコマンド名はテキスト検査を回避できます。多層防御として扱い、Bash 権限を制限したうえで、削除には `safe-rm` を必須としてください。
 
-### CLAUDE.md への記載
+### AGENTS.md への記載
 
-`CLAUDE.md` に追加:
+次のルールをプロジェクトの `AGENTS.md` に追加し、作業開始時に Claude Code にこのファイルを読むよう指示します。
 
 ```markdown
 ## ファイル削除ルール

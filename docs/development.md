@@ -16,7 +16,7 @@ The public `GitChecker::check_directory()` and `check_directory_with_cache()` me
 
 ## Release Flow
 
-The release workflow (**Actions → Release → Run workflow**) computes the next `yy.m.counter` version, pushes the version commit and its tag to `main`, builds every target from that tag, and publishes `safe-rm-<target>.tar.gz` archives with `SHA256SUMS`. A dry run only computes the version and shows the `Cargo.toml` and `Cargo.lock` changes.
+The release workflow (**Actions → Release → Run workflow**) computes the next `yy.m.counter` version, pushes the version commit and its tag to `main`, builds every target from that tag, and publishes `safe-rm-<version>-<target>.tar.gz` archives with `SHA256SUMS-<version>.txt`. A dry run only computes the version and shows the `Cargo.toml` and `Cargo.lock` changes.
 
 ## Test Coverage
 
